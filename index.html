@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#05091b] text-white">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <div class="w-64 bg-[#0c102b] p-5 hidden md:block">
+
+        <h1 class="text-2xl font-bold mb-10">
+            🟠 Crypto Tracker
+        </h1>
+
+        <nav class="space-y-4">
+            <button onclick="showView('home')" class="block w-full text-left p-3 rounded-xl bg-purple-600">
+                🏠 Home
+            </button>
+
+            <button onclick="showView('watchlist')" class="block w-full text-left p-3 rounded-xl hover:bg-purple-600">
+                ⭐ Watchlist
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Main -->
+    <main class="flex-1 p-5 md:p-8">
+
+        <div class="flex flex-wrap justify-between gap-4 mb-8">
+
+            <h1 class="text-3xl font-bold">
+                Crypto Dashboard
+            </h1>
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search coin..."
+                class="bg-[#111638] border border-purple-600 rounded-xl px-5 py-3 outline-none"
+            >
+
+        </div>
+
+        <!-- Banner -->
+        <section class="bg-gradient-to-r from-purple-900 to-blue-900 p-8 rounded-2xl mb-8">
+
+            <h2 class="text-xl">Welcome to Crypto Tracker</h2>
+
+            <p class="text-4xl font-bold mt-3">
+                Track Crypto Live 🚀
+            </p>
+
+            <p class="text-gray-300 mt-2">
+                Explore cryptocurrency market prices.
+            </p>
+
+        </section>
+
+        <!-- Market Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+            <div class="bg-[#111638] p-6 rounded-xl">
+                <p class="text-gray-400">Total Coins</p>
+                <h2 id="total-coins" class="text-3xl font-bold mt-2">0</h2>
+            </div>
+
+            <div class="bg-[#111638] p-6 rounded-xl">
+                <p class="text-gray-400">Watchlist Coins</p>
+                <h2 id="watch-count" class="text-3xl font-bold mt-2">0</h2>
+            </div>
+
+            <div class="bg-[#111638] p-6 rounded-xl">
+                <p class="text-gray-400">Market Status</p>
+                <h2 class="text-2xl font-bold text-green-400 mt-2">
+                    Live
+                </h2>
+            </div>
+
+        </div>
+
+        <!-- Coins Section -->
+        <section class="bg-[#101632] rounded-2xl overflow-hidden">
+
+            <div class="p-5 flex flex-wrap justify-between items-center gap-4">
+
+                <h2 id="section-title" class="text-2xl font-bold">
+                    Top 20 Cryptocurrencies
+                </h2>
+
+                <select
+                    id="sort-select"
+                    class="bg-[#171e3d] p-3 rounded-lg outline-none"
+                >
+                    <option value="market_cap">Market Cap</option>
+                    <option value="price">Price</option>
+                    <option value="change">24h Change</option>
+                </select>
+
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left min-w-[700px]">
+
+                    <thead class="bg-[#171e3d]">
+                        <tr>
+                            <th class="p-4">#</th>
+                            <th class="p-4">Coin</th>
+                            <th class="p-4">Price</th>
+                            <th class="p-4">24h Change</th>
+                            <th class="p-4">Market Cap</th>
+                            <th class="p-4">Save</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="coin-list">
+                        <tr>
+                            <td colspan="6" class="text-center p-6">
+                                Loading Coins...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <p class="text-center text-gray-500 mt-8">
+            Crypto Tracker © 2026
+        </p>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
